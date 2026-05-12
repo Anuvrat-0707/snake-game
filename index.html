@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snake Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="title">🐍 Snake</h1>
+
+    <div class="scoreboard">
+      <div class="score-box">
+        <span class="score-label">SCORE</span>
+        <span class="score-value" id="score">0</span>
+      </div>
+      <div class="score-box">
+        <span class="score-label">BEST</span>
+        <span class="score-value" id="highScore">0</span>
+      </div>
+      <div class="score-box">
+        <span class="score-label">LEVEL</span>
+        <span class="score-value" id="level">1</span>
+      </div>
+    </div>
+
+    <div class="canvas-wrapper">
+      <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+      <!-- Overlay screens -->
+      <div class="overlay" id="startScreen">
+        <div class="overlay-box">
+          <h2>🐍 Snake</h2>
+          <p>Use arrow keys or WASD to move</p>
+          <p class="hint">Eat food to grow & level up!</p>
+          <button id="startBtn" class="btn">Start Game</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="gameOverScreen">
+        <div class="overlay-box">
+          <h2>💀 Game Over</h2>
+          <p>Score: <strong id="finalScore">0</strong></p>
+          <p id="newBestMsg" class="new-best hidden">🏆 New Best!</p>
+          <button id="restartBtn" class="btn">Play Again</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="pauseScreen">
+        <div class="overlay-box">
+          <h2>⏸ Paused</h2>
+          <p>Press <kbd>P</kbd> or <kbd>Space</kbd> to resume</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-info">
+      <span>⬆⬇⬅➡ / WASD — Move</span>
+      <span>P / Space — Pause</span>
+    </div>
+
+    <!-- Mobile controls -->
+    <div class="mobile-controls">
+      <div class="mobile-row">
+        <button class="dpad-btn" id="upBtn">▲</button>
+      </div>
+      <div class="mobile-row">
+        <button class="dpad-btn" id="leftBtn">◀</button>
+        <button class="dpad-btn" id="downBtn">▼</button>
+        <button class="dpad-btn" id="rightBtn">▶</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

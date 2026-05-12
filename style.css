@@ -1,0 +1,227 @@
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #0d0d0d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #fff;
+  padding: 20px;
+}
+
+/* ── Container ── */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 440px;
+}
+
+/* ── Title ── */
+.title {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #4ade80;
+  text-shadow: 0 0 20px rgba(74, 222, 128, 0.5);
+}
+
+/* ── Scoreboard ── */
+.scoreboard {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.score-box {
+  flex: 1;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.score-label {
+  font-size: 0.65rem;
+  color: #666;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+
+.score-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #4ade80;
+}
+
+/* ── Canvas wrapper ── */
+.canvas-wrapper {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid #1f1f1f;
+  box-shadow: 0 0 40px rgba(74, 222, 128, 0.1);
+}
+
+canvas {
+  display: block;
+  background: #111;
+}
+
+/* ── Overlays ── */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+.overlay-box {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.overlay-box h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #4ade80;
+}
+
+.overlay-box p {
+  font-size: 0.95rem;
+  color: #aaa;
+}
+
+.overlay-box .hint {
+  font-size: 0.8rem;
+  color: #555;
+}
+
+.overlay-box strong {
+  color: #4ade80;
+}
+
+.new-best {
+  color: #fbbf24 !important;
+  font-weight: 700;
+  font-size: 1rem !important;
+}
+
+kbd {
+  background: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 0.85rem;
+  color: #ccc;
+}
+
+/* ── Button ── */
+.btn {
+  margin-top: 8px;
+  padding: 12px 32px;
+  background: #4ade80;
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  letter-spacing: 0.5px;
+}
+
+.btn:hover {
+  background: #22c55e;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* ── Controls info ── */
+.controls-info {
+  display: flex;
+  gap: 20px;
+  font-size: 0.75rem;
+  color: #444;
+}
+
+/* ── Mobile D-pad ── */
+.mobile-controls {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.mobile-row {
+  display: flex;
+  gap: 6px;
+}
+
+.dpad-btn {
+  width: 56px;
+  height: 56px;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  color: #4ade80;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dpad-btn:active {
+  background: #2a2a2a;
+  transform: scale(0.93);
+}
+
+/* ── Utility ── */
+.hidden {
+  display: none !important;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  canvas {
+    width: 320px;
+    height: 320px;
+  }
+
+  .canvas-wrapper {
+    width: 320px;
+    height: 320px;
+  }
+
+  .mobile-controls {
+    display: flex;
+  }
+
+  .controls-info {
+    display: none;
+  }
+}
